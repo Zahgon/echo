@@ -4,14 +4,7 @@ import (
 	"sync"
 )
 
-// NewConcurrentRouter creates concurrency safe Router which routes can be added/removed safely
-// even after http.Server has been started.
-func NewConcurrentRouter(r Router) Router {
-	return &concurrentRouter{
-		mu:     sync.RWMutex{},
-		router: r,
-	}
-}
+func NewConcurrentRouter(r Router) Router { _ = "STUB: not implemented"; return *new(Router) }
 
 type concurrentRouter struct {
 	mu     sync.RWMutex
@@ -19,29 +12,18 @@ type concurrentRouter struct {
 }
 
 func (r *concurrentRouter) Route(c *Context) HandlerFunc {
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-
-	return r.router.Route(c)
+	_ = "STUB: not implemented"
+	return *new(HandlerFunc)
 }
 
-func (r *concurrentRouter) Routes() Routes {
-	r.mu.RLock()
-	defer r.mu.RUnlock()
-
-	return r.router.Routes().Clone()
-}
+func (r *concurrentRouter) Routes() Routes { _ = "STUB: not implemented"; return *new(Routes) }
 
 func (r *concurrentRouter) Add(routable Route) (RouteInfo, error) {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-
-	return r.router.Add(routable)
+	_ = "STUB: not implemented"
+	return *new(RouteInfo), nil
 }
 
 func (r *concurrentRouter) Remove(method string, path string) error {
-	r.mu.Lock()
-	defer r.mu.Unlock()
-
-	return r.router.Remove(method, path)
+	_ = "STUB: not implemented"
+	return nil
 }
